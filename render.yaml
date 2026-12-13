@@ -1,0 +1,21 @@
+services:
+  - type: worker
+    name: plugin-generator-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot_001.py
+    autoDeploy: true
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MASTER_ENCRYPTION_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: DATABASE_PATH
+        value: /var/data/bot.sqlite3
+    disk:
+      name: bot-data
+      mountPath: /var/data
+      sizeGB: 1
